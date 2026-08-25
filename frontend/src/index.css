@@ -1,0 +1,104 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Inter", sans-serif;
+  --font-mono: "DM Mono", monospace;
+}
+
+@layer base {
+  * { @apply border-slate-200; }
+  html { @apply bg-[#f7f8f6] text-slate-950; }
+  body { @apply min-w-[320px] bg-[#f7f8f6] font-sans antialiased; }
+  button, input { font: inherit; }
+  button { @apply cursor-pointer; }
+  ::selection { @apply bg-teal-100 text-teal-950; }
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f7f8f6;
+  --surface: #ffffff;
+  --surface-muted: #eff3f0;
+  --ink: #020617;
+  --body: #475569;
+  --line: #e2e8f0;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-soft: #f0fdfa;
+  --hero-grid: rgba(15, 118, 110, .13);
+  --hero-glow: rgba(94, 234, 212, .20);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0b1010;
+  --surface: #121a19;
+  --surface-muted: #15201f;
+  --ink: #f8fafc;
+  --body: #b4c2c0;
+  --line: #293836;
+  --accent: #5eead4;
+  --accent-strong: #99f6e4;
+  --accent-soft: #102724;
+  --hero-grid: rgba(153, 246, 228, .13);
+  --hero-glow: rgba(20, 184, 166, .15);
+}
+
+@layer components {
+  .app-shell { @apply min-h-screen bg-[#f7f8f6] text-slate-950; }
+  .page-wrap { @apply mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14; }
+  .eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-[0.13em] text-teal-700; }
+  .page-title { @apply mt-3 text-3xl font-extrabold tracking-[-0.045em] text-slate-950 sm:text-5xl; }
+  .page-copy { @apply mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base; }
+  .btn-primary { @apply inline-flex items-center justify-center rounded-md bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition duration-150 hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700; }
+  .btn-secondary { @apply inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition duration-150 hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700; }
+  .surface { @apply border border-slate-200 bg-white; }
+}
+
+/* CSS custom properties keep the visual system in sync across both modes. */
+.app-shell, html, body { background-color: var(--canvas); color: var(--ink); }
+.theme-navbar { background-color: color-mix(in srgb, var(--canvas) 94%, transparent); border-color: var(--line); }
+.theme-navbar .text-slate-950 { color: var(--ink); }
+.theme-navbar .text-slate-600 { color: var(--body); }
+.app-shell .bg-white { background-color: var(--surface); }
+.app-shell .bg-\[\#f7f8f6\], .bg-\[\#f7f8f6\] { background-color: var(--canvas); }
+.app-shell .bg-\[\#eff3f0\] { background-color: var(--surface-muted); }
+.app-shell .border-slate-200, .border-slate-300 { border-color: var(--line); }
+.app-shell .text-slate-950, .app-shell .text-slate-900, .app-shell .text-slate-700 { color: var(--ink); }
+.app-shell .text-slate-600, .app-shell .text-slate-500 { color: var(--body); }
+.app-shell .bg-slate-50 { background-color: color-mix(in srgb, var(--surface) 88%, var(--canvas)); }
+.app-shell .bg-teal-50, .app-shell .bg-teal-50\/60, .app-shell .bg-teal-50\/70 { background-color: var(--accent-soft); }
+.app-shell .border-teal-200 { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); }
+.app-shell .text-teal-700, .app-shell .text-teal-800 { color: var(--accent); }
+.app-shell .bg-teal-700 { background-color: var(--accent); }
+.app-shell .hover\:bg-teal-800:hover { background-color: var(--accent-strong); }
+.app-shell .hover\:text-teal-900:hover { color: var(--accent-strong); }
+.btn-primary { background-color: var(--accent); }
+.btn-primary:hover { background-color: var(--accent-strong); }
+.btn-secondary { background-color: var(--surface); border-color: var(--line); color: var(--ink); }
+
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border: 1px solid var(--line);
+  border-radius: .375rem; background: var(--surface); color: var(--ink);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.theme-toggle:hover { background: var(--accent-soft); border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle-icon { font-size: 1rem; line-height: 1; }
+
+.hero-background {
+  isolation: isolate; position: relative; overflow: hidden;
+  background-color: var(--canvas);
+  background-image: linear-gradient(var(--hero-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+.hero-background::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse 65% 70% at 80% 30%, var(--hero-glow), transparent 68%), linear-gradient(90deg, var(--canvas) 0%, color-mix(in srgb, var(--canvas) 78%, transparent) 57%, color-mix(in srgb, var(--canvas) 45%, transparent) 100%);
+}
+:root[data-theme="dark"] .app-shell .bg-slate-900 { background-color: #111827; }
+:root[data-theme="dark"] .app-shell .text-white { color: #f8fafc; }
+:root[data-theme="dark"] .app-shell .border-white\/15 { border-color: rgb(255 255 255 / .16); }
